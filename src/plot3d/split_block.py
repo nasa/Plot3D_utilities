@@ -185,9 +185,9 @@ def split_blocks(blocks:List[Block], ncells_per_block:int,direction:Direction=No
                 for j in range(step_size,block.JMAX,step_size):
                     if (j+1) > block.JMAX:
                         break
-                    X = block.X[:,jprev:j,:]      # New X, Y, Z splits 
-                    Y = block.Y[:,jprev:j,:]
-                    Z = block.Z[:,jprev:j,:]
+                    X = block.X[:,jprev:j+1,:]      # New X, Y, Z splits 
+                    Y = block.Y[:,jprev:j+1,:]
+                    Z = block.Z[:,jprev:j+1,:]
                     jprev=j
                     new_blocks.append(Block(X,Y,Z))
 
